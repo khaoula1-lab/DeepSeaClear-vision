@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pt
+*.npy
+*.zip
+seaclear_data/
+demo/poids/

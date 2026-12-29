@@ -1,0 +1,5 @@
+[
+ {"capability":"code (pages /, /mission, components, rules in src/lib, tests)","source":"code archive","outcome":"migrate","status":"verified","next_action":""},
+ {"capability":"image assets (48 CDN pointers in src/assets/sea)","source":"pointers to the original Lovable project's storage; bytes fetched from that project's site","outcome":"migrate","status":"verified","next_action":""},
+ {"capability":"schema / records / auth / storage / providers / endpoints / schedules / secrets","source":"none detected (static showcase, no backend)","outcome":"not applicable","status":"verified","next_action":""}
+]

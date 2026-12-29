@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+python-multipart
+torch
+segmentation-models-pytorch
+opencv-python-headless
+numpy

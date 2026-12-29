@@ -1,7 +1,21 @@
+# Python
 __pycache__/
 *.pyc
+venv*/
+.venv/
+
+# Données et poids d'entraînement
+seaclear_data/
+demo/poids/
 *.pt
 *.npy
 *.zip
-seaclear_data/
-demo/poids/
+
+# Site web (fichiers générés)
+node_modules/
+dist/
+.output/
+.nitro/
+.wrangler/
+.env
+*.log

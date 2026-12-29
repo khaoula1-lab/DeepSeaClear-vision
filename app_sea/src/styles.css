@@ -1,0 +1,182 @@
+/*
+ * Tailwind v4 entry. Design : « la plongée » — bleus profonds, lagon et écume ;
+ * le magenta est réservé aux prédictions du modèle.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-cobalt: var(--cobalt);
+  --color-surface: var(--surface);
+  --color-abysse: var(--abysse);
+  --color-prediction: var(--prediction);
+  --color-trouve: var(--trouve);
+  --color-fausse: var(--fausse);
+  --color-manque: var(--manque);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --abysse: oklch(0.13 0.045 265);
+  --background: oklch(0.17 0.062 262);
+  --foreground: oklch(0.97 0.015 210);
+  --card: oklch(0.23 0.068 256);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: oklch(0.83 0.13 200);
+  --primary-foreground: oklch(0.17 0.062 262);
+  --secondary: oklch(0.31 0.085 256);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.28 0.06 256);
+  --muted-foreground: oklch(0.82 0.045 222);
+  --accent: oklch(0.36 0.1 248);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.19 20);
+  --destructive-foreground: var(--foreground);
+  --border: oklch(0.82 0.08 215 / 20%);
+  --input: oklch(0.82 0.08 215 / 30%);
+  --ring: oklch(0.83 0.13 200);
+  --cobalt: oklch(0.45 0.15 258);
+  --surface: oklch(0.55 0.12 236);
+  --prediction: oklch(0.68 0.27 330);
+  --trouve: oklch(0.79 0.18 155);
+  --fausse: oklch(0.69 0.2 18);
+  --manque: oklch(0.7 0.15 250);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+}
+
+@utility titre {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.6vw, 3.75rem);
+  line-height: 1.02;
+  font-weight: 700;
+  font-stretch: 85%;
+  letter-spacing: -0.015em;
+}
+
+@utility conteneur {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* La colonne d'eau : de la surface (clair) aux abysses (presque noir). */
+@utility colonne-eau {
+  background: linear-gradient(
+    to bottom,
+    var(--background) 0%,
+    color-mix(in oklab, var(--cobalt) 55%, var(--background)) 9%,
+    var(--background) 30%,
+    var(--abysse) 62%,
+    var(--abysse) 100%
+  );
+}
+
+/* Verre de hublot pour les panneaux interactifs. */
+@utility hublot {
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  box-shadow: 0 30px 80px -40px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+@keyframes onde {
+  from {
+    transform: scale(0);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes balayage {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@utility animate-onde {
+  animation: onde 1.8s cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+}
+
+@utility animate-balayage {
+  animation: balayage 1.1s linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-onde,
+  .animate-balayage {
+    animation: none;
+  }
+  .animate-onde {
+    display: none;
+  }
+}

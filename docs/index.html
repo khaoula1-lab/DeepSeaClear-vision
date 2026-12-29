@@ -1,0 +1,69 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSea Vision, mission sous-marine</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--encre:#102a43;--ecume:#eef4f2;--haut:#bcdcdc;--moyen:#4f8f9b;--balise:#b0246c;--sable:#e9d58f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ecume);color:var(--encre);font:18px/1.65 "Source Serif 4",Georgia,serif}
+h1,h2,h3,button,th,.mesure,label{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+h1{font-size:clamp(3rem,9vw,7.4rem);line-height:.94;font-stretch:80%;font-weight:800;margin:0;max-width:11ch;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.05;font-stretch:85%;margin:0 0 24px}h3{margin:0 0 4px;font-size:1.3rem}
+section{padding:96px max(24px,calc((100vw - 1100px)/2))}p{max-width:62ch}
+.surface{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;border-bottom:14px solid var(--sable)}
+.z1{background:var(--haut)}.z2{background:var(--moyen);color:#06182a}.z3{background:var(--encre);color:var(--ecume)}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:48px}
+.deux>div{border-top:3px solid currentColor;padding-top:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:12px 8px;border-bottom:1px solid #7f9bb0}
+button,.bouton{font:600 1rem "Bricolage Grotesque",sans-serif;background:none;color:inherit;border:2px solid currentColor;padding:10px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.bouton:hover{background:#ffffff26}button:focus-visible,a:focus-visible{outline:3px solid var(--sable);outline-offset:3px}
+button[aria-pressed=true]{background:var(--sable);border-color:var(--sable);color:var(--encre)}button:disabled{opacity:.4;cursor:wait}
+.plein{background:var(--balise);border-color:var(--balise);color:#fff}.plein:hover{background:#8f1c58}
+#mission{background:#081a2c;color:var(--ecume)}
+.console{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px}@media(max-width:860px){.console{grid-template-columns:1fr}}
+.hublot{position:relative;border:10px solid #2b4a63;border-radius:6px;background:#000}
+canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:manipulation}
+.bandeau{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0}
+.commandes{display:flex;flex-direction:column;gap:22px}.groupe{display:flex;flex-wrap:wrap;gap:6px}.groupe button{padding:6px 12px}
+.legende i{display:inline-block;width:14px;height:14px;margin:0 6px 0 16px;vertical-align:-2px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<section class="surface">
+<h1>Ce que voit le robot sous la mer</h1>
+<p>Un robot sous-marin doit repérer les déchets avant de les ramasser. Descendez avec nous, puis prenez les commandes et comparez votre œil à nos deux meilleurs modèles.</p>
+<p><a class="bouton plein" href="#descente">Commencer la plongée</a> <a class="bouton" href="#mission">Aller au poste de pilotage</a></p>
+</section>
+<section class="z1" id="descente"><h2>Sous la surface, les couleurs s’éteignent</h2>
+<p>Le rouge disparaît d’abord, puis l’eau ajoute du flou et un voile. Un modèle qui réussit sur un site peut échouer sur un autre. Nous avons travaillé avec 8 610 images du jeu SeaClear, réparties en 11 combinaisons de sites et de caméras. Les déchets n’y occupent en moyenne que 6,09 % des pixels.</p></section>
+<section class="z2"><h2>Deux façons d’aider un réseau</h2>
+<div class="deux"><div><h3>M2 a de l’expérience</h3><p>Son encodeur a d’abord appris sur ImageNet, des millions de photos prises surtout hors de l’eau.</p></div>
+<div><h3>M4 connaît aussi l’eau</h3><p>Il part du même point, puis s’entraîne sur des images où l’on imite l’absorption de la lumière.</p></div></div></section>
+<section class="z3"><h2>Quand la visibilité chute, l’écart se creuse</h2>
+<table><tr><th>Dice sur le test</th><th>Eau claire</th><th>Palier 1</th><th>Palier 2</th><th>Palier 3</th></tr>
+<tr><th>M2</th><td>0,484</td><td>0,443</td><td>0,366</td><td>0,254</td></tr>
+<tr><th>M4</th><td>0,469</td><td>0,519</td><td>0,527</td><td>0,478</td></tr></table>
+<p>Ces chiffres portent sur 680 images de test et une dégradation simulée. M2 reste légèrement devant en eau claire.</p></section>
+<section id="mission"><h2>À vous de piloter</h2>
+<p>Touchez chaque déchet que vous voyez, puis lancez le sonar. Le premier sonar de chaque station compte dans le rapport. La navigation est une mise en scène : chaque station est une image fixe de notre ensemble de test.</p>
+<p id="etat" role="status">Préparation du robot, environ 100 Mo à télécharger.</p>
+<div class="console"><div>
+<div class="bandeau mesure"><span id="station"></span><span id="eau"></span></div>
+<div class="hublot"><canvas id="vue" width="512" height="288" aria-label="Caméra du robot : touchez les déchets"></canvas></div>
+<p class="legende"><i style="background:#3ddc97"></i>trouvé<i style="background:#ffd166"></i>manqué<i style="background:#ff4d9d"></i>fausse alerte<i style="border:2px solid #fff;border-radius:50%"></i>vos repères</p>
+<p id="bilan" role="status"></p></div>
+<div class="commandes">
+<button id="sonar" class="plein" disabled>Lancer le sonar</button>
+<div><label>Profondeur</label><div class="groupe" id="paliers"></div></div>
+<div><label>Cerveau affiché</label><div class="groupe"><button data-m="m2" aria-pressed="false">M2</button><button data-m="m4" aria-pressed="true">M4</button></div></div>
+<div class="groupe"><button id="avant">Station précédente</button><button id="apres">Station suivante</button></div>
+<button id="voirRapport">Ouvrir le rapport de mission</button>
+<div><label for="fichier">Caméra externe : testez votre image</label><input type="file" id="fichier" accept="image/*"></div>
+</div></div>
+<div id="rapport" hidden><h2>Rapport de mission</h2><p id="resume"></p>
+<table><thead><tr><th>Plongeur</th><th>Déchets trouvés</th><th>Manqués</th><th>Fausses alertes</th></tr></thead><tbody id="lignes"></tbody></table>
+<p>Un modèle « trouve » un déchet s’il en couvre au moins un quart. Les taches de moins de 40 pixels sont ignorées.</p></div>
+<p>Projet de Khaoula Anjroum, Khadija Elouarad et Loubna Souali. Images : <a style="color:inherit" href="https://doi.org/10.4121/4f1dff25-e157-4399-a5d4-478055461689.v1">SeaClear Marine Debris Dataset</a>, Đuraš et al., CC BY 4.0, redimensionnées et contraste rehaussé. Seuil des modèles : 0,2.</p>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script><script src="pipeline.js"></script><script src="app.js"></script>
+</body></html>

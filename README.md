@@ -3,7 +3,7 @@
 Binary segmentation of underwater debris on the SeaClear dataset with a U-Net (ResNet18 encoder).
 
 - **Live demo:** https://deepseaclear-vision-app-sea.deepsea-vision.workers.dev/
-- **Report:** [report.pdf](report.pdf)
+- **Report:** [SeaClear.pdf](SeaClear.pdf)
 
 ## Pipeline
 

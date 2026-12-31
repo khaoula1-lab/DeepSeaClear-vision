@@ -19,3 +19,7 @@ dist/
 .wrangler/
 .env
 *.log
+poids/
+modeles_onnx/
+*.pt
+*.onnx
